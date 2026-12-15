@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CMaps.Consola\CMaps.Consola.csproj" />
+  <Project Path="CMaps.Data\CMaps.Data.csproj" />
+</Solution>
