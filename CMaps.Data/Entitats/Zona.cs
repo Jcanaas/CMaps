@@ -19,5 +19,7 @@ public class Zona
     public virtual Zona? ZonaPare { get; set; }
 
     public virtual List<Zona> FillsZonas { get; set; } = new();
+    
+    public virtual List<LlocPublic> Llocs { get; set; } = new();
 
 }

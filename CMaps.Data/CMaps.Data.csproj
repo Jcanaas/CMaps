@@ -8,10 +8,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Migracions\" />
-    </ItemGroup>
-
-    <ItemGroup>
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.15" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Proxies" Version="10.0.15" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="10.0.15" />

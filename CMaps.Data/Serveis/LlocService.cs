@@ -24,11 +24,10 @@ public class LlocService(CMapsContext ctx)
             q = q.Where(l => EF.Functions.Like(l.Nom, $"%{cerca}%"));
         }
         int total = q.Count();
-        var elements = q.OrderBy(l => l.Nom).Skip((pagina - 1) * mida).Take(mida).Include(l => l.Ressenyes).ToList();
-        
+        var elements = q.OrderBy(l => l.Nom).Skip((pagina - 1) * mida).Take(mida).ToList();        
         return(elements, total);
         
-        throw new NotImplementedException();
+        
     }
 
     public LlocPublic Detall(int id)
@@ -36,10 +35,24 @@ public class LlocService(CMapsContext ctx)
         LlocPublic lloc = ctx.Llocs.Find(id);
         if (lloc == null)
         {
-            throw new NoTrobatException($"El llibre amb el id {id} no existeix");
+            throw new NoTrobatException($"El lloc amb el id {id} no existeix");
         }
         
         return lloc ;
     }
 
+    public record Mitjanes(double? Neteja, double? Olor, double? Privacitat, double? Global);
+
+    public Mitjanes PuntuacioMitjana(int idLloc)
+    {
+        var ressenyes = ctx.Ressenyes.Where(r => r.LlocId == idLloc);
+        
+        double? neteja     = ressenyes.Average(r => (double?)r.Neteja);
+        double? olor       = ressenyes.Average(r => (double?)r.Olor);
+        double? privacitat = ressenyes.Average(r => (double?)r.Privacitat);
+        
+        double? global = (neteja + olor + privacitat) / 3;
+        
+        return new Mitjanes(neteja, olor,privacitat,global  );
+    }
 }
